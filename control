@@ -1,8 +1,8 @@
 Package: com.ps.cahighfps
 Name: CAHighFPS
-Version: 1.4.0
+Version: 1.5.0
 Architecture: iphoneos-arm
-Description: Makes CoreAnimation apps use the highest available FPS.
+Description: Makes CoreAnimation, Metal, and OpenGL apps use the highest available FPS, or a custom rate.
 Maintainer: PoomSmart
 Author: PoomSmart
 Section: Tweaks

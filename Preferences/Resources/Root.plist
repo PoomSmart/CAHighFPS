@@ -8,7 +8,7 @@
 				<key>cell</key>
 				<string>PSGroupCell</string>
 				<key>footerText</key>
-				<string>Forces enabled CoreAnimation apps to run at the highest refresh rate of the device, or at a custom FPS you choose.</string>
+				<string>Asks enabled CoreAnimation, Metal, and OpenGL apps to use the highest refresh rate of the device, or a custom FPS you choose.</string>
 			</dict>
 			<dict>
 				<key>cell</key>
@@ -16,7 +16,7 @@
 				<key>label</key>
 				<string>FPS</string>
 				<key>footerText</key>
-				<string>0 uses the highest refresh rate of the device. Values above the display limit are clamped. Reopen apps after changing this.</string>
+				<string>0 uses the highest refresh rate of the device. A value at or above that rate does the same. Any lower value is forced. Reopen apps after changing this.</string>
 			</dict>
 			<dict>
 				<key>cell</key>
@@ -38,7 +38,7 @@
 				<key>cell</key>
 				<string>PSGroupCell</string>
 				<key>footerText</key>
-				<string>When enabled, the chosen FPS is applied to all apps except those in Blacklisted Apps. Reopen apps after changing this.</string>
+				<string>When enabled, the chosen FPS is applied to all apps except SpringBoard and those in Blacklisted Apps. Reopen apps after changing this.</string>
 			</dict>
 			<dict>
 				<key>cell</key>

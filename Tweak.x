@@ -75,6 +75,16 @@ static BOOL shouldEnableForBundleIdentifier(NSString *bundleIdentifier) {
     return [whitelist containsObject:bundleIdentifier];
 }
 
+static CFDictionaryRef mainBundleInfo;
+
+%hookf(CFTypeRef, CFDictionaryGetValue, CFDictionaryRef theDict, const void *key) {
+    if (theDict == mainBundleInfo && key && CFGetTypeID(key) == CFStringGetTypeID() &&
+        (CFEqual(key, CFSTR("CADisableMinimumFrameDuration")) ||
+         CFEqual(key, CFSTR("CADisableMinimumFrameDurationOnPhone"))))
+        return kCFBooleanTrue;
+    return %orig;
+}
+
 #pragma mark - CADisplayLink
 
 %hook CADisplayLink
@@ -154,6 +164,7 @@ static BOOL shouldEnableForBundleIdentifier(NSString *bundleIdentifier) {
 %ctor {
     loadPreferences();
     if (isTarget(TargetTypeApps) && shouldEnableForBundleIdentifier(NSBundle.mainBundle.bundleIdentifier)) {
+        mainBundleInfo = CFBundleGetInfoDictionary(CFBundleGetMainBundle());
         // if (IS_IOS_OR_NEWER(iOS_15_0)) { // iOS 15.0 only?
         //     MSImageRef ref = MSGetImageByName("/System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore");
         //     _UIUpdateCycleSchedulerEnabled = (BOOL (*)(void))MSFindSymbol(ref, "__UIUpdateCycleSchedulerEnabled");
